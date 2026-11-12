@@ -461,3 +461,13 @@ Temporary Items
 # Local host/CMake test products
 .test-build/
 .cmake-build/
+
+# ESPressio V2/GITIGNORE: Windows Explorer and filesystem-generated files
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+*.stackdump
