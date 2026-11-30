@@ -64,3 +64,5 @@ Only conclusive `FieldNameNotFound` is skippable under `IgnoreUnknownFields`; am
 `CanonicalRepresentation` and success-aware `EDP-BoundedTypes::TypeConversionAdapter` specialisations are provided for `System::TypeIdentifier`, `FieldIdentifier`, `TypeAuthorityIdentifier`, and `TypeLocalIdentifier`. This integration lives in Serialisation so System does not depend upward on representation concerns.
 
 See the [Reference Index](Reference-Index) for declaration-level detail.
+
+[Read-only positional CBOR reader](Reference-PositionalCborReader.md)

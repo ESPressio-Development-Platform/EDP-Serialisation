@@ -377,3 +377,5 @@ from 388,513 to 378,789 B, static RAM unchanged. No new allocation,
 mandatory dependency or version change.
 [Owner contract and measured evidence](docs/JSON-SCHEMA-TRAVERSAL-BOUNDS.MD)
 (related [issue #10](https://github.com/ESPressio-Development-Platform/EDP-Serialisation/issues/10)).
+
+For firmware that needs only selected fields of a fixed positional CBOR schema, the optional reader validates canonical unsigned integers and borrows byte strings directly from the input. [Step-by-step field reader example](wiki/Reference-PositionalCborReader.md)

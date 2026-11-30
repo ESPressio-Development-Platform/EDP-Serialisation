@@ -43,6 +43,9 @@ elif [[ -n "${SANITIZER_MODE}" ]]; then
     exit 2
 fi
 
+"${CXX}" "${COMMON_FLAGS[@]}" "${EXTRA_FLAGS[@]}" "${ROOT_DIR}/tests/host/positional_reading.cpp" -o "${BUILD_DIR}/positional-reading-tests"
+"${BUILD_DIR}/positional-reading-tests"
+
 # Standalone UTF-8 public header with constexpr and strict byte-offset tests.
 "${CXX}" "${COMMON_FLAGS[@]}" "${EXTRA_FLAGS[@]}" "${ROOT_DIR}/tests/host/utf8_validation.cpp" -o "${BUILD_DIR}/utf8-validation-tests"
 "${BUILD_DIR}/utf8-validation-tests"
