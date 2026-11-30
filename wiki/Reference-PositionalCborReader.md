@@ -21,3 +21,5 @@ bool ReadPair(std::span<const std::byte> input, std::uint64_t& identifier,
 ```
 
 ReadUnsigned accepts inclusive bounds. ReadBytes validates exact length and returns a view into the original input. ReadArray checks a nested array's exact arity and configured depth; read its fields in wire order. Completed nested arrays unwind automatically. Finish requires all declared items and exact end-of-input. Status preserves the first failure. A failed field operation preserves its own output. Earlier successful observations are provisional until Finish succeeds. The input must remain immutable and alive for every use of its views. The regular typed Deserialise<Cbor> operation remains suitable when the caller requires an owned object.
+
+The one-argument constructor supports kind-first dispatch. It reads a root array of at most 255 fields. Read the kind, select its exact schema, consume that schema's fields and require Finish. Too few fields fail on read. Excess fields fail at Finish.

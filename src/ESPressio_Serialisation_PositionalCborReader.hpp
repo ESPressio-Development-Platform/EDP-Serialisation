@@ -38,17 +38,25 @@ namespace ESPressio::Serialisation {
             return true;
         }
 
-        bool BeginArray(std::size_t count) noexcept {
+        bool BeginArray(std::size_t count, bool exact = true) noexcept {
             if (depth_ == TMaximumDepth || count > UINT8_MAX)
                 return Fail(DeserialisationStatus::ResourceLimitExceeded);
             std::uint64_t actual{};
             if (!ReadHead(4U, actual)) return false;
-            if (actual != count) return Fail(DeserialisationStatus::TypeMismatch);
-            remaining_[depth_++] = static_cast<std::uint8_t>(count);
+            if (actual > UINT8_MAX) return Fail(DeserialisationStatus::ResourceLimitExceeded);
+            if (exact && actual != count) return Fail(DeserialisationStatus::TypeMismatch);
+            remaining_[depth_++] = static_cast<std::uint8_t>(actual);
             return true;
         }
 
     public:
+        /// Open a root whose first field selects the schema. Finish and each typed
+        /// read jointly enforce that schema's full number of positions.
+        explicit PositionalCborReader(std::span<const std::byte> input) noexcept
+            : cursor_(reinterpret_cast<const std::uint8_t*>(input.data()), input.size()) {
+            BeginArray(0U, false);
+        }
+
         /// Require the exact declared arity of the root. Inspect Status or Finish for failures.
         PositionalCborReader(std::span<const std::byte> input, std::size_t rootArity) noexcept
             : cursor_(reinterpret_cast<const std::uint8_t*>(input.data()), input.size()) {

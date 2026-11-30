@@ -22,6 +22,14 @@ int main() {
     assert(!bad.ReadUnsigned(n) && n==77 && !bad.Finish());
     const B indefinite[]{B{0x9f}};
     assert(!PositionalCborReader<>(indefinite,0).Finish());
+    const B tooMany[]{B{0x99},B{0x01},B{0}};
+    assert(PositionalCborReader<>(tooMany).Status()==DeserialisationStatus::ResourceLimitExceeded);
+    const B dispatch[]{B{0x82},B{1},B{2}};
+    PositionalCborReader<> incomplete(dispatch);
+    assert(incomplete.ReadUnsigned(n,1,1) && !incomplete.Finish());
+    PositionalCborReader<> complete(dispatch);
+    assert(complete.ReadUnsigned(n,1,1) && complete.ReadUnsigned(n,2,2) && complete.Finish());
+    n=77;
     const B trailing[]{B{0x80},B{0}};
     PositionalCborReader<> extra(trailing,0);
     assert(!extra.Finish() && extra.Status()==DeserialisationStatus::TrailingData);
